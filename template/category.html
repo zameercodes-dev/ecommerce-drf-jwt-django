@@ -1,0 +1,29 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    {% for cateogry in cateogry %}
+     <div>
+        <h2 class=" text-center text-3xl float-left ml-10 mt-5">Available Categories </h2>
+    </div>
+   
+   
+    <table class=" mt-28">
+        <tr>
+        <div class=" float-left ml-10 mt-5 ">
+         <p class=" "> Name : {{ cateogry.name}}</p>
+         <p>Slug: {{ cateogry.slug}}</p>
+         <p>Description: {{ cateogry.description}}</p>
+    </div>
+
+        </tr>
+    </table>
+    
+
+    {% endfor %}
+</body>
+</html>

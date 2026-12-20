@@ -1,0 +1,76 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+    {% if request.user.is_authenticated %}
+    <span>welcome {{request.user.username}}</span>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+
+    </form>
+    {%else %}
+    <a href="{% url 'login' %}">Login</a>
+    {% endif %}
+
+    <h2 class=" text-center text-3xl mt-5"> This is the Homepage for my E-Commerce Backend Project </h2>
+    
+    <div class="float-left ml-10">
+        <table class="justify-self-center-safe mt-12">
+        <tr>
+           <td>
+            <a href="{% url 'cateogry'%}" class="text-blue-500 hover:underline">Cateogry 
+            </a>
+             <p>See the Cateogies available here</p>
+
+           </td>
+        </tr>
+        <tr >
+          <td class=" pt-4">
+            <a href="{% url 'product' %}" class=" text-blue-500 hover:underline">Product</a>
+            <p>See the Products here </p>
+          </td>
+        </tr>
+        <tr>
+            <td class=" pt-4">
+                <a href="{% url 'cart' %}" class=" text-blue-500 hover:underline">Cart</a>
+                <p>See the Cart here </p>
+            </td>
+        </tr>
+        <tr>
+            <td class="pt-4">
+                <a href="{% url 'cartitem' %}" class=" text-blue-500 hover:underline">Cart items</a>
+                <p>See the Cart items here  </p>
+            </td>
+        </tr>
+         <tr>
+            <td class=" pt-4">
+                <a href="{% url 'orders'%}" class=" text-blue-500 hover:underline"> Orders</a>
+                <p>See the Orders here  </p>
+            </td>
+        </tr>
+         <tr>
+            <td class=" pt-4">
+                <a href="{% url 'items'%}" class=" text-blue-500 hover:underline">Order items</a>
+                <p>See the ordered items here  </p>
+            </td>
+        </tr>
+         
+        
+
+    </table>
+    
+
+    </div>
+    <div class=" flex flex-col min-h-64">
+       <a href="{%url 'formpage'%}" class="mt-auto inline-block px-4 py-2  "> <button>==> FeedBack Here</button></a>
+
+    </div>
+        
+</body>
+</html>

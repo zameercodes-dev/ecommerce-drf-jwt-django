@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Carts</title>
+</head>
+<body>
+  <h1>All Carts</h1>
+  {% for c in my_cart %}
+  <p><b>user:{{c.user}}</b></p>
+  {% for items in c.items.all%}
+  <p>items:{{items.products.name}}||quantity:{{items.quantity}}</p>
+
+  
+  
+   {% endfor %}
+   <hr>
+  {%endfor%}
+ 
+
+ 
+
+</body>
+</html>

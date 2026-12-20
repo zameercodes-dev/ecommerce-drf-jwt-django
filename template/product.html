@@ -1,0 +1,48 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <script src="[https://cdn.jsdelivr.net/...](https://cdn.jsdelivr.net/...)]">
+
+   </script>
+</head>
+<body>
+    {%for i in app%}
+    <table >
+        <tbody >
+
+       
+        <tr>
+        <td>
+            {{i.name}}
+
+        </td>
+        <td>
+           <img src="{{ i.image.url }} " width="50"
+        </td>
+        <td>
+            {{i.description}}
+        </td >
+    </tr>
+    <tr>
+        <td>
+             <form action="{% url 'delete' i.pk%}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="fa fa-trash" onclick=" return confirm('are you sure you wanna delete this item and you cannot undo it ')">Delete </button>
+
+    </form>
+        </td>
+    </tr>
+   
+    
+    {% endfor %}
+    
+ </tbody>
+    </table>
+    <div>
+        <a href="{% url 'addproduct' %}">Add_Product</a>
+    </div>
+    
+</body>
+</html>
